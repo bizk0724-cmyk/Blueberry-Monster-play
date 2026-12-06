@@ -66,6 +66,11 @@ button:disabled{opacity:.6;cursor:wait}
 body.playing .hud{display:block}
 #hpBox{top:14px;left:14px;width:min(240px,46vw);background:rgba(0,0,0,.45);border-radius:12px;padding:8px 12px}
 #hpBox .l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+#hpBox .bag{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--muted)}
+#hpBox .bag b{color:var(--ink);font-variant-numeric:tabular-nums}
+#hpBox .bag .on{color:#7dd3ff;font-weight:700}
+#hpBox .bag .goal{color:var(--green);font-weight:700}
+#hpBox .bag [hidden]{display:none}
 #hpBox .l span:last-child{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .bar{height:8px;border-radius:4px;background:#2a1520;margin-top:4px;overflow:hidden}
 #hpBar{height:100%;width:100%;background:linear-gradient(90deg,#ff3b5c,#ff8a5c);transition:width .25s}
@@ -74,6 +79,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 #alert{top:16px;left:50%;transform:translateX(-50%);font-family:"Dela Gothic One",system-ui,sans-serif;font-size:22px;color:var(--red);text-shadow:0 0 16px rgba(255,59,92,.8);white-space:nowrap}
 #alert[hidden]{display:none}
 #dmg{top:52px;left:50%;transform:translateX(-50%);font-weight:700;font-size:18px;color:#fff;background:rgba(255,59,92,.85);padding:4px 14px;border-radius:10px;white-space:nowrap}
+#dmg.good{background:rgba(40,140,90,.88)}
 #dmg[hidden],#arrow[hidden]{display:none}
 #arrow{left:50%;top:50%;margin:-22px 0 0 -22px;filter:drop-shadow(0 0 8px rgba(255,59,92,.9))}
 #runState{bottom:18px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--muted);white-space:nowrap}
@@ -83,18 +89,22 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 #stick{position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);display:none;z-index:6;pointer-events:none}
 #knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(242,143,226,.55);transform:translate(-50%,-50%)}
 #runBtn{position:fixed;left:28px;bottom:36px;width:96px;height:96px;border-radius:50%;padding:0;z-index:6;display:none;background:rgba(198,79,180,.5);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);font-size:16px}
+#shieldBtn{position:fixed;z-index:6;left:28px;bottom:150px;min-height:56px;padding:0 18px;border-radius:28px;background:rgba(60,140,220,.75);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);display:none}
+body.playing #shieldBtn:not([hidden]){display:block}
 #runBtn.on{background:rgba(255,59,92,.7)}
 @media (pointer:coarse){body.playing #runBtn{display:block}.pc{display:none}}
 @media (pointer:fine){.touch{display:none}}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-DA4j93gr.js"></script>
+  <script type="module" crossorigin src="./assets/index-X4YjeyD8.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
 
-<div id="hpBox" class="hud"><div class="l"><span>ロズ HP</span><span id="hp">1100</span></div><div class="bar"><div id="hpBar"></div></div></div>
+<div id="hpBox" class="hud"><div class="l"><span>ロズ HP</span><span id="hp">1100</span></div><div class="bar"><div id="hpBar"></div></div>
+  <div class="bag"><span>カギ <b id="bKeys">0</b></span><span>たからばこ <b id="bChest">0/12</b></span><span id="bShield">まもり ×0</span><span id="bGoal" class="goal" hidden>ゴールのカギ</span></div>
+</div>
 <div id="alert" class="hud" hidden>みつかった！</div>
 <div id="runState" class="hud"></div>
 <div id="dmg" class="hud" hidden></div>
@@ -102,6 +112,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 <div id="flash"></div>
 <div id="stick"><div id="knob"></div></div>
 <button id="runBtn" aria-label="はしる">はしる</button>
+<button id="shieldBtn" class="hudBtn" hidden>まもる</button>
 
 <section id="title" class="panel">
   <div class="card">
@@ -120,6 +131,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
       <div class="set"><label for="n-boss">BOSSBB</label><input id="n-boss" type="range" min="0" max="9" value="1"><output id="o-boss">1</output><input id="w-boss" type="range" min="0" max="1" value="0" aria-label="BOSSBB うち壁"><output id="ow-boss">0</output></div>
     </div>
     <div class="sets">
+      <div class="set sp"><label for="n-chest">たからばこ</label><input id="n-chest" type="range" min="1" max="20" value="12"><output id="o-chest">12</output></div>
       <div class="set head sp"><span></span><span>はやさ（ロズが走る速さ = 1）</span><span></span></div>
       <div class="set sp"><label for="s-mini">BBmini</label><input id="s-mini" type="range" min="0.5" max="2" step="0.1" value="1.2"><output id="os-mini">1.2</output></div>
       <div class="set sp"><label for="s-middle">BBmiddle</label><input id="s-middle" type="range" min="0.5" max="2" step="0.1" value="1.5"><output id="os-middle">1.5</output></div>
@@ -133,10 +145,12 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
       <div class="pc"><strong>うごく</strong>↑↓ ですすむ・さがる、←→ でむきをかえる（WASD も同じ）</div>
       <div class="pc"><strong>はしる</strong>Shift か スペース をおしたまま</div>
       <div><strong>みまわす（なくてもOK）</strong><span class="touch">左がわをなぞる</span><span class="pc">マウスをドラッグ</span></div>
+      <div><strong>たからばこ</strong>おちているカギを拾って、たからばこに近づくと開く。1つにゴールのカギ</div>
+      <div><strong>まもる</strong><span class="touch">「まもる」ボタン</span><span class="pc">E キー</span>で120秒ダメージ -200</div>
       <div><strong>かくれる</strong>モンスターが出てきた壁の穴の前で、走らずにじっとする</div>
-      <div><strong>ゴール</strong>みどりに光る輪にたどりつく</div>
+      <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v0.7：サンプル迷宮。手書きマップ・宝箱は未実装。</p>
+    <p class="note">試作版 v0.8：サンプル迷宮。手書きマップの読み取りは未実装。</p>
   </div>
 </section>
 
