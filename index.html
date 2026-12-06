@@ -103,7 +103,7 @@ body.playing #shieldBox:not([hidden]){display:flex}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-n5Hf2HTZ.js"></script>
+  <script type="module" crossorigin src="./assets/index-CFmBgG2n.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -118,18 +118,13 @@ body.playing #shieldBox:not([hidden]){display:flex}
 <div id="flash"></div>
 <div id="stick"><div id="knob"></div></div>
 <button id="runBtn" aria-label="はしる">はしる</button>
-<div id="shieldBox" hidden><div id="shieldTime" hidden></div><button id="shieldBtn">まもる</button></div>
+<div id="shieldBox" hidden><div id="shieldTime" hidden></div><button id="shieldBtn">ペンダント</button></div>
 
 <section id="title" class="panel">
   <div class="card">
     <img class="boss" src="monsters/bossbb.png" alt="BOSSBB">
     <h1 class="logo">BlueBerry<b>MONSTERS</b></h1>
-    <p class="sub" id="sub">ロズがライトをたよりに迷宮をぬけて、ゴールの光をめざす。</p>
-    <div class="view" role="group" aria-label="ステージ">
-      <span>ステージ</span>
-      <button type="button" data-stage="cave" aria-pressed="true">どうくつ</button>
-      <button type="button" data-stage="town" aria-pressed="false">まち</button>
-    </div>
+    <p class="sub" id="sub">ロズが運河のまちをかけぬけて、ゴールの光をめざす。</p>
     <div class="view" role="group" aria-label="してん">
       <span>してん</span>
       <button type="button" data-view="third" aria-pressed="true">うしろから</button>
@@ -159,12 +154,12 @@ body.playing #shieldBox:not([hidden]){display:flex}
       <div class="pc"><strong>はしる</strong>Shift か スペース で あるく ⇄ はしる をきりかえ</div>
       <div><strong>みまわす（なくてもOK）</strong><span class="touch">左がわをなぞる</span><span class="pc">マウスをドラッグ</span></div>
       <div><strong>たからばこ</strong>おちているカギを拾って、たからばこに近づくと開く。1つにゴールのカギ</div>
-      <div><strong>まもる</strong><span class="touch">「まもる」ボタン</span><span class="pc">E キー</span>で120秒ダメージはんぶん</div>
+      <div><strong>伝説のペンダント</strong><span class="touch">「ペンダント」ボタン</span><span class="pc">E キー</span>で120秒ダメージはんぶん</div>
       <div><strong>かべに注意</strong>走ったり、かべのすぐそばを歩いたりすると、かべからモンスターが…</div>
       <div><strong>かくれる</strong>モンスターが出てきた壁の穴の前で、走らずにじっとする</div>
       <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v0.9：どうくつはサンプル迷宮、まちは地図から作ったステージ。</p>
+    <p class="note">試作版 v1.0：運河のまち。</p>
   </div>
 </section>
 
