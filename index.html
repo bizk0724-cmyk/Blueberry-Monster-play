@@ -107,13 +107,33 @@ body.playing .rbtn:not([hidden]),body.playing #runBtn{display:block}
 #viewBtn{top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 14px);bottom:auto;left:auto;width:auto;height:auto;min-height:0;border-radius:16px;padding:5px 10px 5px 8px;background:rgba(0,0,0,.45);font-size:11px;display:none;align-items:center;gap:5px}
 body.playing #viewBtn{display:flex}
 #viewBtn svg{width:18px;height:18px;flex:none}
+/* モンスター設定 */
+.card.wide{width:min(980px,100%)}
+.mh{font-size:18px;margin:0 0 4px}
+.mtotal{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.mtotal b{color:var(--ink);font-size:16px}
+.mtotal small{font-size:11px}
+.msum{font-size:12px;color:var(--muted);margin:0 0 6px;text-align:left}
+.row.top{margin:0 0 10px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;text-align:left}
+.mcard{background:rgba(255,255,255,.05);border-radius:12px;padding:8px 10px}
+.mhead{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-weight:700}
+.mhead img{height:44px;width:44px;object-fit:contain}
+.mhead span{flex:1}
+.mdel{min-height:30px;padding:0 10px;font-size:12px}
+.mrow{display:grid;grid-template-columns:10.4em minmax(0,1fr) 2.8em;align-items:center;gap:6px;font-size:12px;color:var(--muted);text-align:left;margin:2px 0}
+.mrow input[type=range]{width:100%;accent-color:var(--berry)}
+.mrow output{font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.mrow input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid #6a3a62;border-radius:8px;padding:4px 8px;-webkit-user-select:text;user-select:text}
+.cutbox{display:flex;justify-content:center;margin:6px 0;padding:6px;border-radius:12px;background:repeating-conic-gradient(#5a4656 0 25%,#3a2a37 0 50%) 0 0/20px 20px}
+#cutView{max-width:100%;max-height:min(42vh,320px);width:auto;height:auto}
 #hpBox .stat{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;font-weight:700}
 #hpBox .stat[hidden]{display:none}
 #hpBox .stat img{height:22px;width:auto}
 #hpBox .shield{color:#bfe6ff;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-sfsR7aji.js"></script>
+  <script type="module" crossorigin src="./assets/index-CjXgktdk.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -143,20 +163,11 @@ body.playing #viewBtn{display:flex}
     <p class="sub" id="sub">ロズが運河のまちをかけぬけて、ゴールの光をめざす。</p>
     <button id="startBtn">はじめる</button>
     <div class="sets">
-      <h2 class="sh">敵の数</h2>
-      <div class="set head"><span></span><span>ぜんぶのかず</span><span></span><span>かべ・じめんでるかず</span><span></span></div>
-      <div class="set"><label for="n-mini">BBmini</label><input id="n-mini" type="range" min="0" max="40" value="20"><output id="o-mini">20</output><input id="w-mini" type="range" min="0" max="20" value="0" aria-label="BBmini かべ・じめんでるかず"><output id="ow-mini">0</output></div>
-      <div class="set"><label for="n-middle">BBmiddle</label><input id="n-middle" type="range" min="0" max="40" value="20"><output id="o-middle">20</output><input id="w-middle" type="range" min="0" max="20" value="0" aria-label="BBmiddle かべ・じめんでるかず"><output id="ow-middle">0</output></div>
-      <div class="set"><label for="n-boss">BOSSBB</label><input id="n-boss" type="range" min="0" max="40" value="20"><output id="o-boss">20</output><input id="w-boss" type="range" min="0" max="20" value="0" aria-label="BOSSBB かべ・じめんでるかず"><output id="ow-boss">0</output></div>
-    </div>
-    <div class="sets">
-      <h2 class="sh">敵のスピード <small>ロズが走る速さ = 1</small></h2>
-      <div class="set sp"><label for="s-mini">BBmini</label><input id="s-mini" type="range" min="0.5" max="2" step="0.1" value="1.0"><output id="os-mini">1.0</output></div>
-      <div class="set sp"><label for="s-middle">BBmiddle</label><input id="s-middle" type="range" min="0.5" max="2" step="0.1" value="1.0"><output id="os-middle">1.0</output></div>
-      <div class="set sp"><label for="s-boss">BOSSBB</label><input id="s-boss" type="range" min="0.5" max="2" step="0.1" value="1.0"><output id="os-boss">1.0</output></div>
+      <h2 class="sh">出るモンスター</h2>
+      <p id="mSummary" class="msum"></p>
+      <button type="button" id="mOpen" class="small">モンスター設定</button>
       <h2 class="sh">たからばこ</h2>
       <div class="set sp"><label for="n-chest">かず</label><input id="n-chest" type="range" min="1" max="20" value="12"><output id="o-chest">12</output></div>
-      <button type="button" id="resetSet" class="ghost small">はじめの設定にもどす</button>
     </div>
     <div class="help">
       <div><strong>うごく</strong>右がわをなぞる。上＝すすむ、下＝さがる、左右＝むきをかえる</div>
@@ -167,9 +178,35 @@ body.playing #viewBtn{display:flex}
       <div><strong>ぶき</strong>はじめは すで（50）。たからばこに4つの武器。「こうげき」ボタンでこうげき、剣のマークのボタンで持ちかえ。魔ガントレットは遠くまで撃てる</div>
       <div><strong>かべ・じめんに注意</strong>走ったり、すぐそばを歩いたりすると、かべや地面からモンスターが…</div>
       <div><strong>かくれる</strong>モンスターが出てきた穴に、走らずに入る</div>
+      <div><strong>モンスターをふやす</strong>「モンスター設定」の「＋ 絵をとってついか」で、白い紙にかいた絵の写真から新しいモンスターをつくれる（写真はこの端末の中だけに保存）</div>
       <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v1.6：運河のまち・武器・敵の復活・してん3つ・エリアごとの木（iPhone向け）。</p>
+    <p class="note">試作版 v1.7：運河のまち・武器・敵の復活・してん3つ・エリアごとの木・絵からモンスター（iPhone向け）。</p>
+  </div>
+</section>
+
+<section id="monsters" class="panel" hidden>
+  <div class="card wide">
+    <h2 class="mh">モンスター設定</h2>
+    <p class="mtotal">ぜんぶで <b id="mTotal">60</b> / 120体 <small>（1しゅるい 40体まで）</small></p>
+    <div class="row top">
+      <button type="button" id="mAdd">＋ 絵をとってついか</button>
+      <button type="button" id="mBack">もどる</button>
+    </div>
+    <div id="mList" class="mlist"></div>
+    <div class="row"><button type="button" id="mReset" class="ghost small">はじめの設定にもどす</button></div>
+    <input id="mFile" type="file" accept="image/*" hidden>
+  </div>
+</section>
+
+<section id="cut" class="panel" hidden>
+  <div class="card">
+    <h2 class="mh">モンスターの絵</h2>
+    <div class="cutbox"><canvas id="cutView" width="300" height="160"></canvas></div>
+    <p id="cutMsg" class="msum"></p>
+    <label class="mrow"><span>けす強さ</span><input id="cutT" type="range" min="0.05" max="0.45" step="0.01" value="0.18"><output id="oCutT">0.18</output></label>
+    <label class="mrow"><span>なまえ</span><input id="cutName" type="text" maxlength="12" autocomplete="off"><span></span></label>
+    <div class="row"><button type="button" id="cutOk">これでOK</button><button type="button" id="cutRetake" class="ghost">とりなおす</button><button type="button" id="cutCancel" class="ghost">やめる</button></div>
   </div>
 </section>
 
