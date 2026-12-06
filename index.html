@@ -46,8 +46,9 @@ button.ghost{background:transparent;box-shadow:inset 0 0 0 2px #6a3a62;color:var
 .view button{min-height:44px;padding:0 16px;background:transparent;box-shadow:inset 0 0 0 2px #6a3a62;color:var(--muted)}
 .view button[aria-pressed=true]{background:var(--berry);box-shadow:0 3px 0 var(--berry2);color:#fff}
 .sets{display:grid;gap:4px;justify-content:center;margin:0 0 20px}
-.set{display:grid;grid-template-columns:6.5em 160px 2em;align-items:center;gap:12px;color:var(--muted);text-align:left}
-.set input{width:160px;accent-color:var(--berry)}
+.set{display:grid;grid-template-columns:6em minmax(0,130px) 1.6em minmax(0,90px) 1.4em;align-items:center;gap:10px;color:var(--muted);text-align:left}
+.set.head{font-size:13px}
+.set input{width:100%;accent-color:var(--berry)}
 .set output{font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 button:disabled{opacity:.6;cursor:wait}
 .help{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;text-align:left;font-size:14px;color:var(--muted)}
@@ -84,7 +85,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-CcgcvCTu.js"></script>
+  <script type="module" crossorigin src="./assets/index-2rshFXmO.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -109,9 +110,10 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
       <button type="button" data-view="first" aria-pressed="false">じぶんの目</button>
     </div>
     <div class="sets">
-      <div class="set"><label for="n-mini">BBmini</label><input id="n-mini" type="range" min="0" max="13" value="3"><output id="o-mini">3</output></div>
-      <div class="set"><label for="n-middle">BBmiddle</label><input id="n-middle" type="range" min="0" max="6" value="1"><output id="o-middle">1</output></div>
-      <div class="set"><label for="n-boss">BOSSBB</label><input id="n-boss" type="range" min="0" max="9" value="1"><output id="o-boss">1</output></div>
+      <div class="set head"><span></span><span>ぜんぶ</span><span></span><span>うち かべ</span><span></span></div>
+      <div class="set"><label for="n-mini">BBmini</label><input id="n-mini" type="range" min="0" max="13" value="4"><output id="o-mini">4</output><input id="w-mini" type="range" min="0" max="3" value="2" aria-label="BBmini うち壁"><output id="ow-mini">2</output></div>
+      <div class="set"><label for="n-middle">BBmiddle</label><input id="n-middle" type="range" min="0" max="6" value="1"><output id="o-middle">1</output><input id="w-middle" type="range" min="0" max="3" value="1" aria-label="BBmiddle うち壁"><output id="ow-middle">1</output></div>
+      <div class="set"><label for="n-boss">BOSSBB</label><input id="n-boss" type="range" min="0" max="9" value="1"><output id="o-boss">1</output><input id="w-boss" type="range" min="0" max="4" value="0" aria-label="BOSSBB うち壁"><output id="ow-boss">0</output></div>
     </div>
     <button id="startBtn">はじめる</button>
     <div class="help">
@@ -120,9 +122,10 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
       <div class="pc"><strong>うごく</strong>↑↓ ですすむ・さがる、←→ でむきをかえる（WASD も同じ）</div>
       <div class="pc"><strong>はしる</strong>Shift か スペース をおしたまま</div>
       <div><strong>みまわす（なくてもOK）</strong><span class="touch">左がわをなぞる</span><span class="pc">マウスをドラッグ</span></div>
+      <div><strong>かくれる</strong>モンスターが出てきた壁の穴の前で、走らずにじっとする</div>
       <div><strong>ゴール</strong>みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v0.5：サンプル迷宮。手書きマップ・宝箱・壁モンスター・隠れ穴は未実装。</p>
+    <p class="note">試作版 v0.6：サンプル迷宮。手書きマップ・宝箱は未実装。</p>
   </div>
 </section>
 
