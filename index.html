@@ -95,38 +95,34 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 #stick{position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);display:none;z-index:6;pointer-events:none}
 #knob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(242,143,226,.55);transform:translate(-50%,-50%)}
 #runBtn{position:fixed;left:28px;bottom:36px;width:96px;height:96px;border-radius:50%;padding:0;z-index:6;display:none;background:rgba(198,79,180,.5);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);font-size:16px}
-#shieldBox{position:fixed;z-index:6;left:28px;bottom:250px;display:none;flex-direction:column;align-items:center;gap:6px}
-body.playing #shieldBox:not([hidden]){display:flex}
-#shieldTime{font-weight:700;font-size:15px;color:#bfe6ff;background:rgba(20,60,110,.85);padding:3px 12px;border-radius:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#shieldTime[hidden]{display:none}
-#shieldBtn{min-height:56px;padding:0 18px;border-radius:28px;background:rgba(60,140,220,.8);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
-#shieldBtn:disabled{background:rgba(90,90,110,.6);color:rgba(255,255,255,.55);cursor:default;transform:none}
 #runBtn.on{background:rgba(255,59,92,.7)}
-/* こうげきボタン（はしるの右）と、武器えらび（こうげきの上。上に今の武器名） */
-#atkBtn{position:fixed;left:140px;bottom:36px;width:96px;height:96px;border-radius:50%;padding:0;z-index:6;display:none;background:rgba(230,120,40,.75);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);font-size:16px}
-body.playing #atkBtn:not([hidden]){display:block}
-#atkBtn:active{background:rgba(255,80,40,.9)}
-#weaponBox{position:fixed;z-index:6;left:118px;bottom:146px;display:none;flex-direction:column;align-items:center;gap:6px}
-body.playing #weaponBox:not([hidden]){display:flex}
-#weaponName{font-weight:700;font-size:14px;color:#fff;background:rgba(120,60,20,.85);padding:3px 12px;border-radius:10px;white-space:nowrap}
-#weaponBtn{min-height:48px;padding:0 16px;border-radius:24px;background:rgba(160,90,40,.8);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);font-size:14px}
-#weaponBtn:disabled{background:rgba(90,90,110,.6);color:rgba(255,255,255,.55);cursor:default;transform:none}
-#hpBox .weap{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700}
-#hpBox .weap[hidden]{display:none}
-#hpBox .weap img{height:30px;width:auto}
+/* 丸いボタン3つで三角形: 左下「はしる」、右下「伝説のペンダント」、上「こうげき」。こうげきの横に小さな「ぶきチェンジ」（剣のマーク） */
+.rbtn{position:fixed;width:96px;height:96px;border-radius:50%;padding:0;z-index:6;display:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);font-size:16px;line-height:1.2}
+body.playing .rbtn:not([hidden]){display:block}
+#shieldBtn{left:140px;bottom:36px;background:rgba(60,140,220,.8);font-size:13px}
+#shieldBtn:disabled,#weaponBtn:disabled{background:rgba(90,90,110,.6);color:rgba(255,255,255,.55);cursor:default;transform:none}
+#atkBtn{left:84px;bottom:144px;background:rgba(230,120,40,.8)}
+#atkBtn:active{background:rgba(255,80,40,.95)}
+#weaponBtn{left:190px;bottom:162px;width:60px;height:60px;background:rgba(160,90,40,.85)}
+#weaponBtn svg{display:block;margin:auto}
+#hpBox .stat{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;font-weight:700}
+#hpBox .stat[hidden]{display:none}
+#hpBox .stat img{height:30px;width:auto}
+#hpBox .shield{color:#bfe6ff;font-variant-numeric:tabular-nums}
 @media (pointer:coarse){body.playing #runBtn{display:block}.pc{display:none}}
 @media (pointer:fine){.touch{display:none}}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-DNx-Kpk7.js"></script>
+  <script type="module" crossorigin src="./assets/index-DBfdgmbZ.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
 
 <div id="hpBox" class="hud"><div class="l"><span>ロズ HP</span><span id="hp">1100</span></div><div class="bar"><div id="hpBar"></div></div>
-  <div class="bag"><span>カギ <b id="bKeys">0</b></span><span>たからばこ <b id="bChest">0/12</b></span><span id="bGoal" class="goal" hidden>ゴールのカギ</span></div>
-  <div id="bWeapon" class="weap" hidden><img id="bWeaponImg" alt=""><span id="bWeaponName"></span></div>
+  <div class="bag"><span>たからばこ <b id="bChest">0/12</b></span><span id="bGoal" class="goal" hidden>ゴールのカギ</span></div>
+  <div id="bWeapon" class="stat"><img id="bWeaponImg" alt="" hidden><span id="bWeaponName">すで（50）</span></div>
+  <div id="bShield" class="stat shield" hidden></div>
 </div>
 <div id="alert" class="hud" hidden>みつかった！</div>
 <div id="runState" class="hud"></div>
@@ -136,9 +132,9 @@ body.playing #weaponBox:not([hidden]){display:flex}
 <div id="holeView" hidden></div>
 <div id="stick"><div id="knob"></div></div>
 <button id="runBtn" aria-label="はしる">はしる</button>
-<button id="atkBtn" hidden>こうげき</button>
-<div id="weaponBox" hidden><div id="weaponName"></div><button id="weaponBtn">ぶきチェンジ</button></div>
-<div id="shieldBox" hidden><div id="shieldTime" hidden></div><button id="shieldBtn">伝説のペンダント</button></div>
+<button id="atkBtn" class="rbtn">こうげき</button>
+<button id="weaponBtn" class="rbtn" hidden aria-label="ぶきチェンジ"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M23 3l6 0 0 6-12 12-4-4z" fill="#eef2f6" stroke="#3a2410" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 15l8 8-2 2-2-2-4 4-3-3 4-4-2-2z" fill="#ffcf4a" stroke="#3a2410" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+<button id="shieldBtn" class="rbtn">伝説の<br>ペンダント<br>×0</button>
 
 <section id="title" class="panel">
   <div class="card">
@@ -173,14 +169,14 @@ body.playing #weaponBox:not([hidden]){display:flex}
       <div class="pc"><strong>うごく</strong>↑↓ ですすむ・さがる、←→ でむきをかえる（WASD も同じ）</div>
       <div class="pc"><strong>はしる</strong>Shift か スペース で あるく ⇄ はしる をきりかえ</div>
       <div><strong>みまわす（なくてもOK）</strong><span class="touch">左がわをなぞる</span><span class="pc">マウスをドラッグ</span></div>
-      <div><strong>たからばこ</strong>おちているカギを拾って、たからばこに近づくと開く。1つにゴールのカギ</div>
+      <div><strong>たからばこ</strong>近づくと開く（カギはいらない）。1つにゴールのカギ</div>
       <div><strong>伝説のペンダント</strong><span class="touch">「伝説のペンダント」ボタン</span><span class="pc">E キー</span>で120秒ダメージはんぶん</div>
-      <div><strong>ぶき</strong>たからばこに4つの武器。<span class="touch">「こうげき」ボタン</span><span class="pc">F キー</span>でこうげき、<span class="touch">「ぶきチェンジ」</span><span class="pc">R キー</span>で持ちかえ。魔ガントレットは遠くまで撃てる</div>
+      <div><strong>ぶき</strong>はじめは すで（50）。たからばこに4つの武器。<span class="touch">「こうげき」ボタン</span><span class="pc">F キー</span>でこうげき、<span class="touch">剣のマークのボタン</span><span class="pc">R キー</span>で持ちかえ。魔ガントレットは遠くまで撃てる</div>
       <div><strong>かべ・じめんに注意</strong>走ったり、すぐそばを歩いたりすると、かべや地面からモンスターが…</div>
       <div><strong>かくれる</strong>モンスターが出てきた穴に、走らずに入る</div>
       <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v1.1：運河のまち・武器。</p>
+    <p class="note">試作版 v1.2：運河のまち・武器。</p>
   </div>
 </section>
 
