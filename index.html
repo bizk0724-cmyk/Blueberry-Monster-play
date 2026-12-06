@@ -68,7 +68,6 @@ body.playing .hud{display:block}
 #hpBox .l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 #hpBox .bag{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px;color:var(--muted)}
 #hpBox .bag b{color:var(--ink);font-variant-numeric:tabular-nums}
-#hpBox .bag .on{color:#7dd3ff;font-weight:700}
 #hpBox .bag .goal{color:var(--green);font-weight:700}
 #hpBox .bag [hidden]{display:none}
 #hpBox .l span:last-child{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
@@ -101,13 +100,13 @@ body.playing #shieldBox:not([hidden]){display:flex}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-BvMdGHLH.js"></script>
+  <script type="module" crossorigin src="./assets/index-D3BBuOMT.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
 
 <div id="hpBox" class="hud"><div class="l"><span>ロズ HP</span><span id="hp">1100</span></div><div class="bar"><div id="hpBar"></div></div>
-  <div class="bag"><span>カギ <b id="bKeys">0</b></span><span>たからばこ <b id="bChest">0/12</b></span><span id="bShield">まもり ×0</span><span id="bGoal" class="goal" hidden>ゴールのカギ</span></div>
+  <div class="bag"><span>カギ <b id="bKeys">0</b></span><span>たからばこ <b id="bChest">0/12</b></span><span id="bGoal" class="goal" hidden>ゴールのカギ</span></div>
 </div>
 <div id="alert" class="hud" hidden>みつかった！</div>
 <div id="runState" class="hud"></div>
@@ -150,7 +149,7 @@ body.playing #shieldBox:not([hidden]){display:flex}
       <div class="pc"><strong>はしる</strong>Shift か スペース で あるく ⇄ はしる をきりかえ</div>
       <div><strong>みまわす（なくてもOK）</strong><span class="touch">左がわをなぞる</span><span class="pc">マウスをドラッグ</span></div>
       <div><strong>たからばこ</strong>おちているカギを拾って、たからばこに近づくと開く。1つにゴールのカギ</div>
-      <div><strong>まもる</strong><span class="touch">「まもる」ボタン</span><span class="pc">E キー</span>で120秒ダメージ -200</div>
+      <div><strong>まもる</strong><span class="touch">「まもる」ボタン</span><span class="pc">E キー</span>で120秒ダメージ -400</div>
       <div><strong>かべに注意</strong>走ったり、かべのすぐそばを歩いたりすると、かべからモンスターが…</div>
       <div><strong>かくれる</strong>モンスターが出てきた壁の穴の前で、走らずにじっとする</div>
       <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
