@@ -27,9 +27,10 @@ LAYOUT: 全画面キャンバス。上にHP・警告、下にスティックと�
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font:16px/1.55 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.panel{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,rgba(120,30,105,.5),rgba(16,4,12,.93) 70%);z-index:10}
+.panel{touch-action:pan-y}
+.panel{position:fixed;inset:0;display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px;background:radial-gradient(ellipse at 50% 40%,rgba(120,30,105,.5),rgba(16,4,12,.93) 70%);z-index:10}
 .panel[hidden]{display:none}
-.card{width:min(560px,100%);text-align:center}
+.card{width:min(560px,100%);text-align:center;margin:auto}
 .logo{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;font-size:clamp(40px,9vw,68px);line-height:1.05;margin:0 0 6px;letter-spacing:.01em;color:#f28fe2;text-shadow:0 0 24px rgba(214,80,190,.7),0 4px 0 #4a1242}
 .logo b{display:block;color:var(--ink);font-weight:400}
 .sub{color:var(--muted);margin:0 0 24px}
@@ -48,6 +49,9 @@ button.ghost{background:transparent;box-shadow:inset 0 0 0 2px #6a3a62;color:var
 .sets{display:grid;gap:4px;justify-content:center;margin:0 0 20px}
 .set{display:grid;grid-template-columns:6em minmax(0,130px) 1.6em minmax(0,90px) 1.4em;align-items:center;gap:10px;color:var(--muted);text-align:left}
 .set.head{font-size:13px}
+.set.sp{grid-template-columns:6em minmax(0,240px) 2.2em}
+.set.head.sp span:nth-child(2){grid-column:2 / 4}
+button.small{min-height:40px;font-size:14px;padding:0 14px;justify-self:center;margin-top:4px}
 .set input{width:100%;accent-color:var(--berry)}
 .set output{font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 button:disabled{opacity:.6;cursor:wait}
@@ -85,7 +89,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-CE7_gmEW.js"></script>
+  <script type="module" crossorigin src="./assets/index-DA4j93gr.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -111,9 +115,16 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
     </div>
     <div class="sets">
       <div class="set head"><span></span><span>ぜんぶ</span><span></span><span>うち かべ</span><span></span></div>
-      <div class="set"><label for="n-mini">BBmini</label><input id="n-mini" type="range" min="0" max="13" value="4"><output id="o-mini">4</output><input id="w-mini" type="range" min="0" max="3" value="2" aria-label="BBmini うち壁"><output id="ow-mini">2</output></div>
-      <div class="set"><label for="n-middle">BBmiddle</label><input id="n-middle" type="range" min="0" max="6" value="1"><output id="o-middle">1</output><input id="w-middle" type="range" min="0" max="3" value="1" aria-label="BBmiddle うち壁"><output id="ow-middle">1</output></div>
-      <div class="set"><label for="n-boss">BOSSBB</label><input id="n-boss" type="range" min="0" max="9" value="1"><output id="o-boss">1</output><input id="w-boss" type="range" min="0" max="4" value="0" aria-label="BOSSBB うち壁"><output id="ow-boss">0</output></div>
+      <div class="set"><label for="n-mini">BBmini</label><input id="n-mini" type="range" min="0" max="13" value="4"><output id="o-mini">4</output><input id="w-mini" type="range" min="0" max="4" value="2" aria-label="BBmini うち壁"><output id="ow-mini">2</output></div>
+      <div class="set"><label for="n-middle">BBmiddle</label><input id="n-middle" type="range" min="0" max="6" value="1"><output id="o-middle">1</output><input id="w-middle" type="range" min="0" max="1" value="1" aria-label="BBmiddle うち壁"><output id="ow-middle">1</output></div>
+      <div class="set"><label for="n-boss">BOSSBB</label><input id="n-boss" type="range" min="0" max="9" value="1"><output id="o-boss">1</output><input id="w-boss" type="range" min="0" max="1" value="0" aria-label="BOSSBB うち壁"><output id="ow-boss">0</output></div>
+    </div>
+    <div class="sets">
+      <div class="set head sp"><span></span><span>はやさ（ロズが走る速さ = 1）</span><span></span></div>
+      <div class="set sp"><label for="s-mini">BBmini</label><input id="s-mini" type="range" min="0.5" max="2" step="0.1" value="1.2"><output id="os-mini">1.2</output></div>
+      <div class="set sp"><label for="s-middle">BBmiddle</label><input id="s-middle" type="range" min="0.5" max="2" step="0.1" value="1.5"><output id="os-middle">1.5</output></div>
+      <div class="set sp"><label for="s-boss">BOSSBB</label><input id="s-boss" type="range" min="0.5" max="2" step="0.1" value="1.2"><output id="os-boss">1.2</output></div>
+      <button type="button" id="resetSet" class="ghost small">はじめの設定にもどす</button>
     </div>
     <button id="startBtn">はじめる</button>
     <div class="help">
@@ -125,7 +136,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
       <div><strong>かくれる</strong>モンスターが出てきた壁の穴の前で、走らずにじっとする</div>
       <div><strong>ゴール</strong>みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v0.6：サンプル迷宮。手書きマップ・宝箱は未実装。</p>
+    <p class="note">試作版 v0.7：サンプル迷宮。手書きマップ・宝箱は未実装。</p>
   </div>
 </section>
 
