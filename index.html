@@ -103,7 +103,7 @@ body.playing #shieldBox:not([hidden]){display:flex}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-Cmr6-oR_.js"></script>
+  <script type="module" crossorigin src="./assets/index-BVgZIiXn.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -124,7 +124,12 @@ body.playing #shieldBox:not([hidden]){display:flex}
   <div class="card">
     <img class="boss" src="monsters/bossbb.png" alt="BOSSBB">
     <h1 class="logo">BlueBerry<b>MONSTERS</b></h1>
-    <p class="sub">ロズがライトをたよりに迷宮をぬけて、ゴールの光をめざす。</p>
+    <p class="sub" id="sub">ロズがライトをたよりに迷宮をぬけて、ゴールの光をめざす。</p>
+    <div class="view" role="group" aria-label="ステージ">
+      <span>ステージ</span>
+      <button type="button" data-stage="cave" aria-pressed="true">どうくつ</button>
+      <button type="button" data-stage="town" aria-pressed="false">まち</button>
+    </div>
     <div class="view" role="group" aria-label="してん">
       <span>してん</span>
       <button type="button" data-view="third" aria-pressed="true">うしろから</button>
@@ -159,7 +164,7 @@ body.playing #shieldBox:not([hidden]){display:flex}
       <div><strong>かくれる</strong>モンスターが出てきた壁の穴の前で、走らずにじっとする</div>
       <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v0.8：サンプル迷宮。手書きマップの読み取りは未実装。</p>
+    <p class="note">試作版 v0.9：どうくつはサンプル迷宮、まちは地図から作ったステージ。</p>
   </div>
 </section>
 
