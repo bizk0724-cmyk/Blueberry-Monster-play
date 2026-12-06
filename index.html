@@ -41,6 +41,10 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry2)}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button.ghost{background:transparent;box-shadow:inset 0 0 0 2px #6a3a62;color:var(--muted)}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.view{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 14px;color:var(--muted)}
+.view span{margin-right:6px}
+.view button{min-height:44px;padding:0 16px;background:transparent;box-shadow:inset 0 0 0 2px #6a3a62;color:var(--muted)}
+.view button[aria-pressed=true]{background:var(--berry);box-shadow:0 3px 0 var(--berry2);color:#fff}
 .sets{display:grid;gap:4px;justify-content:center;margin:0 0 20px}
 .set{display:grid;grid-template-columns:6.5em 160px 2em;align-items:center;gap:12px;color:var(--muted);text-align:left}
 .set input{width:160px;accent-color:var(--berry)}
@@ -80,7 +84,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 @media (max-width:480px){.help{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-D1GzgSao.js"></script>
+  <script type="module" crossorigin src="./assets/index-CcgcvCTu.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -99,6 +103,11 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
     <img class="boss" src="monsters/bossbb.png" alt="BOSSBB">
     <h1 class="logo">BlueBerry<b>MONSTERS</b></h1>
     <p class="sub">ライトをたよりに迷宮をぬけて、ゴールの光をめざせ。</p>
+    <div class="view" role="group" aria-label="してん">
+      <span>してん</span>
+      <button type="button" data-view="third" aria-pressed="true">うしろから</button>
+      <button type="button" data-view="first" aria-pressed="false">じぶんの目</button>
+    </div>
     <div class="sets">
       <div class="set"><label for="n-mini">BBmini</label><input id="n-mini" type="range" min="0" max="13" value="3"><output id="o-mini">3</output></div>
       <div class="set"><label for="n-middle">BBmiddle</label><input id="n-middle" type="range" min="0" max="6" value="1"><output id="o-middle">1</output></div>
@@ -113,7 +122,7 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
       <div><strong>みまわす（なくてもOK）</strong><span class="touch">左がわをなぞる</span><span class="pc">マウスをドラッグ</span></div>
       <div><strong>ゴール</strong>みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v0.4：サンプル迷宮。手書きマップ・宝箱・壁モンスター・隠れ穴は未実装。</p>
+    <p class="note">試作版 v0.5：サンプル迷宮。手書きマップ・宝箱・壁モンスター・隠れ穴は未実装。</p>
   </div>
 </section>
 
