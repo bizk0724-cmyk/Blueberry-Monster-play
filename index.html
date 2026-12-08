@@ -83,6 +83,16 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 #runState{bottom:var(--sb);left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
 #flash{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(255,20,50,.75))}
 #flash.hit{animation:hit .7s ease-out}
+#flash.strash{animation:hit .6s ease-out;background:radial-gradient(ellipse at center,rgba(220,245,255,.9) 10%,rgba(120,200,255,.6) 60%,rgba(60,140,255,.3))}
+/* ダメージの数字 */
+#nums{inset:0;overflow:hidden;z-index:4}
+.num{position:absolute;left:0;top:0;font-family:"Dela Gothic One",system-ui,sans-serif;font-size:20px;color:#fff;-webkit-text-stroke:1px #3a1030;text-shadow:0 2px 0 #3a1030,0 0 8px rgba(0,0,0,.5);white-space:nowrap;will-change:transform}
+.num.big{font-size:28px;color:#ffe066}
+/* ストラッシュ: こうげきボタンのまわりのゲージと、満タンで出るボタン */
+#spRing{left:calc(var(--sl) + (var(--b) + var(--g)) / 2 - 5px);bottom:calc(var(--sb) + (var(--b) + var(--g)) * .87 - 5px);width:calc(var(--b) + 10px);height:calc(var(--b) + 10px);border-radius:50%;background:conic-gradient(#8fe0ff calc(var(--sp,0) * 360deg),rgba(255,255,255,.15) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+#spRing.full{background:#bfeeff;animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 8px #8fe0ff) brightness(1.3)}}
+#strashBtn{left:calc(var(--sl) + (var(--b) + var(--g)) / 2);bottom:calc(var(--sb) + (var(--b) + var(--g)) * .87 + var(--b) + var(--g) + 4px);background:radial-gradient(circle at 50% 40%,#e6f8ff,#3fa4ff 70%);color:#06305a;font-size:calc(var(--b) * .15);letter-spacing:-.04em;white-space:nowrap;font-weight:800;box-shadow:0 0 16px #6fc8ff,inset 0 0 0 2px #fff;animation:glow 0.8s ease-in-out infinite}
 /* 穴の中からのぞく: まわりが暗い穴のふち。地面の穴は下側が土の暗がり */
 #holeView{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse 46% 52% at 50% 52%,transparent 62%,rgba(20,12,6,.88) 82%,#0b0603 100%)}
 #holeView.ground{background:radial-gradient(ellipse 60% 40% at 50% 42%,transparent 60%,rgba(40,26,14,.85) 82%,#140c05 100%)}
@@ -133,7 +143,7 @@ body.playing #viewBtn{display:flex}
 #hpBox .shield{color:#bfe6ff;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-BV_gsrEt.js"></script>
+  <script type="module" crossorigin src="./assets/index-DEMew1gE.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -148,10 +158,13 @@ body.playing #viewBtn{display:flex}
 <div id="dmg" class="hud" hidden></div>
 <div id="arrow" class="hud" hidden aria-hidden="true"><svg viewBox="0 0 40 40" width="44" height="44"><path d="M20 3 L36 34 L20 26 L4 34 Z" fill="#ff3b5c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
 <div id="flash"></div>
+<div id="nums" class="hud"></div>
+<div id="spRing" class="hud" aria-hidden="true"></div>
 <div id="holeView" hidden></div>
 <div id="stick"><div id="knob"></div></div>
 <button id="runBtn" aria-label="はしる">はしる</button>
 <button id="atkBtn" class="rbtn">こうげき</button>
+<button id="strashBtn" class="rbtn" hidden>ストラッシュ</button>
 <button id="weaponBtn" class="rbtn" hidden aria-label="ぶきチェンジ"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M23 3l6 0 0 6-12 12-4-4z" fill="#eef2f6" stroke="#3a2410" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 15l8 8-2 2-2-2-4 4-3-3 4-4-2-2z" fill="#ffcf4a" stroke="#3a2410" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
 <button id="viewBtn" class="rbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg><span id="viewName">うしろから</span></button>
 <button id="shieldBtn" class="rbtn">伝説の<br>ペンダント<br>×0</button>
@@ -175,13 +188,14 @@ body.playing #viewBtn{display:flex}
       <div><strong>みまわす（なくてもOK）</strong>左がわをなぞる</div>
       <div><strong>たからばこ</strong>近づくと開く（カギはいらない）。1つにゴールのカギ</div>
       <div><strong>伝説のペンダント</strong>「伝説のペンダント」ボタンで120秒ダメージはんぶん</div>
+      <div><strong>ストラッシュ</strong>攻撃を5回当てる（または60秒）と、こうげきボタンのまわりの青いリングが満タンに。ダイの剣を持っていると「ストラッシュ」ボタンが出て、まわり20mに衝撃波</div>
       <div><strong>ぶき</strong>はじめは すで（50）。たからばこに4つの武器。「こうげき」ボタンでこうげき、剣のマークのボタンで持ちかえ。魔弾丸は遠くまで撃てる</div>
       <div><strong>かべ・じめんに注意</strong>走ったり、すぐそばを歩いたりすると、かべや地面からモンスターが…</div>
       <div><strong>かくれる</strong>モンスターが出てきた穴に、走らずに入る</div>
       <div><strong>モンスターをふやす</strong>「モンスター設定」の「＋ 絵をとってついか」で、白い紙にかいた絵の写真から新しいモンスターをつくれる（写真はこの端末の中だけに保存）</div>
       <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v1.7：運河のまち・武器・敵の復活・してん3つ・エリアごとの木・絵からモンスター（iPhone向け）。</p>
+    <p class="note">試作版 v1.8：必殺技ストラッシュ・効果音・運河のまち・武器・敵の復活・してん3つ・エリアごとの木・絵からモンスター（iPhone向け）。</p>
   </div>
 </section>
 
