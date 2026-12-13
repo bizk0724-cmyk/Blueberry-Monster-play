@@ -76,6 +76,10 @@ body.inv #hpBox{animation:blink .3s steps(2) infinite}
 @keyframes blink{50%{opacity:.4}}
 #alert{top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);font-family:"Dela Gothic One",system-ui,sans-serif;font-size:16px;color:var(--red);text-shadow:0 0 16px rgba(255,59,92,.8);white-space:nowrap}
 #alert[hidden]{display:none}
+#bossHud{top:calc(env(safe-area-inset-top) + 60px);left:50%;transform:translateX(-50%);width:min(44vw,340px);font-weight:700;font-size:12px;color:#ffe9a8;text-align:center;text-shadow:0 1px 2px #000;pointer-events:none}
+#bossHud[hidden]{display:none}
+#bossHud .bossBar{height:9px;margin-top:2px;border-radius:5px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1.5px rgba(255,210,90,.8);overflow:hidden}
+#bossHud i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb020,#ffe066);transition:width .15s}
 #dmg{top:calc(env(safe-area-inset-top) + 34px);left:50%;transform:translateX(-50%);font-weight:700;font-size:12px;color:#fff;background:rgba(255,59,92,.85);padding:3px 10px;border-radius:8px;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
 #dmg.good{background:rgba(40,140,90,.88)}
 #dmg[hidden],#arrow[hidden]{display:none}
@@ -155,19 +159,20 @@ body.playing #pauseBtn{display:flex}
 #hpBox .shield{color:#bfe6ff;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-Bcg7SMHk.js"></script>
+  <script type="module" crossorigin src="./assets/index-BZN0pwP4.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
 
 <div id="hpBox" class="hud"><div class="l"><span>ロズ HP</span><span id="hp">1100</span></div><div class="bar"><div id="hpBar"></div></div>
-  <div class="bag"><span>たからばこ <b id="bChest">0/12</b></span><span id="bGoal" class="goal" hidden>ゴールのカギ</span></div>
+  <div class="bag"><span>たからばこ <b id="bChest">0/12</b></span></div>
   <div id="bWeapon" class="stat"><img id="bWeaponImg" alt="" hidden><span id="bWeaponName">すで（50）</span></div>
   <div id="bShield" class="stat shield" hidden></div>
 </div>
 <div id="alert" class="hud" hidden>みつかった！</div>
 <div id="runState" class="hud"></div>
 <div id="dmg" class="hud" hidden></div>
+<div id="bossHud" class="hud" hidden><span>👑 ゴールのぬし <b id="bossNum">6000</b></span><div class="bossBar"><i id="bossFill"></i></div></div>
 <div id="arrow" class="hud" hidden aria-hidden="true"><svg viewBox="0 0 40 40" width="44" height="44"><path d="M20 3 L36 34 L20 26 L4 34 Z" fill="#ff3b5c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
 <div id="flash"></div>
 <div id="nums" class="hud"></div>
@@ -200,7 +205,7 @@ body.playing #pauseBtn{display:flex}
       <div><strong>うごく</strong>右がわをなぞる。上＝すすむ、下＝さがる、左右＝むきをかえる</div>
       <div><strong>はしる</strong>左下の「はしる」ボタンで あるく ⇄ はしる をきりかえ</div>
       <div><strong>みまわす（なくてもOK）</strong>左がわをなぞる</div>
-      <div><strong>たからばこ</strong>近づくと開く（カギはいらない）。1つにゴールのカギ</div>
+      <div><strong>たからばこ</strong>近づくと開く。HPかいふくと 伝説のペンダント。武器は ぜんぶ どこかの たからばこに 入っている</div>
       <div><strong>伝説のペンダント</strong>「伝説のペンダント」ボタンで120秒ダメージはんぶん</div>
       <div><strong>ひっさつわざ</strong>攻撃を5回当てる（または60秒）と、こうげきの上の「スラッシュ」ボタンが光る。武器でわざが変わる: ダイの剣＝メテオスラッシュ（巨大な剣が落ちて大ばくはつ）／覇者の剣＝ライトスラッシュ（金の輪と光）／ドラゴンソード＝ドラゴンフレイム（炎）／魔弾丸＝ストームバレット（風のうず）／すで＝ヘッドダイブ（ジャンプして頭からズボッ）</div>
       <div><strong>ぶき</strong>はじめは すで（50）。たからばこに4つの武器。「こうげき」ボタンでこうげき、剣のマークのボタンで持ちかえ。魔弾丸は遠くまで撃てる</div>
@@ -208,9 +213,9 @@ body.playing #pauseBtn{display:flex}
       <div><strong>かくれる</strong>モンスターが出てきた穴に、走らずに入る</div>
       <div><strong>モンスターをふやす</strong>「モンスター設定」の「＋ 絵をとってついか」で、白い紙にかいた絵の写真から新しいモンスターをつくれる（写真はこの端末の中だけに保存）</div>
       <div><strong>タイム</strong>右上の「タイム」ボタンで ゲームを とめる（「つづける」で もどる）</div>
-      <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
+      <div><strong>ゴール</strong>ゴールには 👑ゴールのぬし（体力6000）が まちかまえている。武器と体力を あつめて いどもう。たおすと 光が 赤から みどりに かわって ゴールできる</div>
     </div>
-    <p class="note">試作版 v5.8：ギガストラッシュの見え方・タイムボタン・トナカイの赤い鼻・仲間とカイザーフェニックスの調整・サンタとトナカイの仲間・立体のバイク・新・ダイの剣・バーンパレス・バイク・えんぴつ立体のロズ・武器ごとの必殺技・効果音・運河のまち・武器・敵の復活・してん3つ・エリアごとの木・絵からモンスター（iPhone向け）。</p>
+    <p class="note">試作版 v6.0：ゴールのぬし・ギガストラッシュの見え方・タイムボタン・トナカイの赤い鼻・仲間とカイザーフェニックスの調整・サンタとトナカイの仲間・立体のバイク・新・ダイの剣・バーンパレス・バイク・えんぴつ立体のロズ・武器ごとの必殺技・効果音・運河のまち・武器・敵の復活・してん3つ・エリアごとの木・絵からモンスター（iPhone向け）。</p>
   </div>
 </section>
 
