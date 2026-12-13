@@ -120,9 +120,15 @@ body.playing .rbtn:not([hidden]),body.playing #runBtn{display:block}
 #weaponBtn:active{transform:scale(.9)}
 #weaponBtn svg{display:block;margin:auto;width:100%;height:100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
 /* 右上: してん切りかえ（うしろから → じぶんの目 → うえから → …） */
-#viewBtn{top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 14px);bottom:auto;left:auto;width:auto;height:auto;min-height:0;border-radius:16px;padding:5px 10px 5px 8px;background:rgba(0,0,0,.45);font-size:11px;display:none;align-items:center;gap:5px}
+#viewBtn{top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 14px + 78px + 8px);bottom:auto;left:auto;width:auto;height:auto;min-height:0;border-radius:16px;padding:5px 10px 5px 8px;background:rgba(0,0,0,.45);font-size:11px;display:none;align-items:center;gap:5px}
 body.playing #viewBtn{display:flex}
 #viewBtn svg{width:18px;height:18px;flex:none}
+/* 右上の はし: タイム（いちじ ていし） */
+#pauseBtn{top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 14px);bottom:auto;left:auto;width:78px;height:auto;min-height:0;border-radius:16px;padding:5px 8px;background:rgba(255,190,40,.9);color:#3a2400;font-size:12px;display:none;align-items:center;justify-content:center;gap:5px}
+body.playing #pauseBtn{display:flex}
+#pauseBtn i{display:inline-block;width:10px;height:12px;border-left:3.5px solid currentColor;border-right:3.5px solid currentColor;box-sizing:border-box}
+#pause{background:rgba(10,4,12,.55)}
+#pause .big{font-size:40px;margin:0 0 6px}
 /* モンスター設定 */
 .card.wide{width:min(980px,100%)}
 .mh{font-size:18px;margin:0 0 4px}
@@ -149,7 +155,7 @@ body.playing #viewBtn{display:flex}
 #hpBox .shield{color:#bfe6ff;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#flash.hit{animation-duration:.2s}}
 </style>
-  <script type="module" crossorigin src="./assets/index-D4C1mJdY.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dtv6K4T3.js"></script>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -174,6 +180,7 @@ body.playing #viewBtn{display:flex}
 <button id="bikeBtn" class="rbtn" hidden>バイクを<br>おりる</button>
 <button id="weaponBtn" class="rbtn" hidden aria-label="ぶきチェンジ"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M23 3l6 0 0 6-12 12-4-4z" fill="#eef2f6" stroke="#3a2410" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 15l8 8-2 2-2-2-4 4-3-3 4-4-2-2z" fill="#ffcf4a" stroke="#3a2410" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
 <button id="viewBtn" class="rbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg><span id="viewName">うしろから</span></button>
+<button id="pauseBtn" class="rbtn" aria-label="タイム（いちじ ていし）"><i></i>タイム</button>
 <button id="shieldBtn" class="rbtn">伝説の<br>ペンダント<br>×0</button>
 
 <section id="title" class="panel">
@@ -200,9 +207,10 @@ body.playing #viewBtn{display:flex}
       <div><strong>かべ・じめんに注意</strong>走ったり、すぐそばを歩いたりすると、かべや地面からモンスターが…</div>
       <div><strong>かくれる</strong>モンスターが出てきた穴に、走らずに入る</div>
       <div><strong>モンスターをふやす</strong>「モンスター設定」の「＋ 絵をとってついか」で、白い紙にかいた絵の写真から新しいモンスターをつくれる（写真はこの端末の中だけに保存）</div>
+      <div><strong>タイム</strong>右上の「タイム」ボタンで ゲームを とめる（「つづける」で もどる）</div>
       <div><strong>ゴール</strong>ゴールのカギを持って、みどりに光る輪にたどりつく</div>
     </div>
-    <p class="note">試作版 v5.6：トナカイの赤い鼻・仲間とカイザーフェニックスの調整・サンタとトナカイの仲間・立体のバイク・新・ダイの剣・バーンパレス・バイク・えんぴつ立体のロズ・武器ごとの必殺技・効果音・運河のまち・武器・敵の復活・してん3つ・エリアごとの木・絵からモンスター（iPhone向け）。</p>
+    <p class="note">試作版 v5.7：タイムボタン・トナカイの赤い鼻・仲間とカイザーフェニックスの調整・サンタとトナカイの仲間・立体のバイク・新・ダイの剣・バーンパレス・バイク・えんぴつ立体のロズ・武器ごとの必殺技・効果音・運河のまち・武器・敵の復活・してん3つ・エリアごとの木・絵からモンスター（iPhone向け）。</p>
   </div>
 </section>
 
@@ -228,6 +236,14 @@ body.playing #viewBtn{display:flex}
     <label class="mrow"><span>けす強さ</span><input id="cutT" type="range" min="0.05" max="0.45" step="0.01" value="0.18"><output id="oCutT">0.18</output></label>
     <label class="mrow"><span>なまえ</span><input id="cutName" type="text" maxlength="12" autocomplete="off"><span></span></label>
     <div class="row"><button type="button" id="cutOk">これでOK</button><button type="button" id="cutRetake" class="ghost">とりなおす</button><button type="button" id="cutCancel" class="ghost">やめる</button></div>
+  </div>
+</section>
+
+<section id="pause" class="panel" hidden>
+  <div class="card">
+    <p class="big">タイム</p>
+    <p class="sub">ゲームが とまっているよ</p>
+    <div class="row"><button id="resumeBtn">つづける</button><button id="quitBtn" class="ghost">タイトルへ</button></div>
   </div>
 </section>
 
